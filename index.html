@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo - Sistema Circle</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; font-family: Arial, sans-serif; overflow: hidden; background: #f0f0f0; }
+        
+        /* TELA DE LOGIN */
+        #login-screen {
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; background: white;
+        }
+        .login-container { text-align: center; }
+        /* A imagem de fundo da tela de login */
+        .login-bg { width: 1000px; position: relative; } 
+        #password {
+            position: absolute; top: 51%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 250px; padding: 10px; border: none; outline: none; background: transparent;
+        }
+        #login-btn {
+            position: absolute; top: 76%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px; height: 40px; cursor: pointer; opacity: 0;
+        }
+
+        /* MENU PRINCIPAL */
+        #desktop { display: none; height: 100vh; background: #c0c0c0; justify-content: center; align-items: center; }
+        .menu-img { width: 400px; cursor: pointer; }
+
+        /* JANELAS */
+        .window { 
+            display: none; position: absolute; top: 50%; left: 50%; 
+            transform: translate(-50%, -50%); z-index: 10; 
+        }
+        .window img { display: block; max-width: 90vw; }
+        .btn-close {
+            position: absolute; top: 5px; right: 5px;
+            width: 30px; height: 30px; cursor: pointer; background: transparent; border: none;
+        }
+        
+        /* ÁREAS CLICÁVEIS NO MENU (Coordenadas aproximadas) */
+        .click-area { position: absolute; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <div class="login-container">
+            <img src="18 Sem Título.png" class="login-bg">
+            <input type="password" id="password">
+            <div id="login-btn" onclick="checkLogin()"></div>
+        </div>
+    </div>
+
+    <div id="desktop">
+        <div style="position: relative;">
+            <img src="1776773400957.png" class="menu-img">
+            <div onclick="openWin('win-media')" style="position:absolute; top:130px; left:270px; width:100px; height:80px; cursor:pointer;"></div>
+            <div onclick="openWin('win-calendar')" style="position:absolute; top:130px; left:30px; width:100px; height:80px; cursor:pointer;"></div>
+            <div onclick="openWin('win-contacts')" style="position:absolute; top:30px; left:150px; width:100px; height:80px; cursor:pointer;"></div>
+            <div onclick="openWin('win-error')" style="position:absolute; top:30px; left:30px; width:100px; height:80px; cursor:pointer;"></div>
+            <div onclick="openWin('win-error')" style="position:absolute; top:30px; left:270px; width:100px; height:80px; cursor:pointer;"></div>
+        </div>
+    </div>
+
+    <div id="win-media" class="window">
+        <button class="btn-close" onclick="closeWin('win-media')"></button>
+        <img src="19 Sem Título_20260421122723.png">
+    </div>
+
+    <div id="win-calendar" class="window">
+        <button class="btn-close" onclick="closeWin('win-calendar')"></button>
+        <img src="13 Sem Título_20260421110114.png">
+    </div>
+
+    <div id="win-contacts" class="window">
+        <button class="btn-close" onclick="closeWin('win-contacts')"></button>
+        <div onclick="openWin('win-livia')" style="position:absolute; top:100px; left:0; width:100%; height:50px; cursor:pointer;"></div>
+        <div onclick="openWin('win-gaby')" style="position:absolute; top:150px; left:0; width:100%; height:50px; cursor:pointer;"></div>
+        <img src="17 Sem Título_20260421121024.png"> </div>
+
+    <div id="win-gaby" class="window">
+        <button class="btn-close" onclick="closeWin('win-gaby')"></button>
+        <img src="17 Sem Título_20260421121056.png">
+    </div>
+
+    <div id="win-error" class="window">
+        <button class="btn-close" onclick="closeWin('win-error')"></button>
+        <img src="25 Sem Título_20260421170604.png">
+    </div>
+
+    <script>
+        function checkLogin() {
+            const p = document.getElementById('password').value;
+            if(p === "3192") {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('desktop').style.display = 'flex';
+            } else {
+                alert("Senha incorreta!");
+            }
+        }
+
+        // Permitir dar Enter na senha
+        document.getElementById('password').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') checkLogin();
+        });
+
+        function openWin(id) {
+            document.querySelectorAll('.window').forEach(w => w.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+        }
+
+        function closeWin(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+    </script>
+</body>
+</html>
